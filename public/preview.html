@@ -62,7 +62,7 @@
   try { var saved = localStorage.getItem('cvPreviewDevice'); if (DEV[saved]) cur = saved; } catch (e) {}
   function path() { try { return frame.contentWindow.location.pathname || '/'; } catch (e) { return '/'; } }
   function load(keep, seed) {
-    var d = DEV[cur], p = keep ? path() : (new URLSearchParams(location.search).get('path') || '/');
+    var d = DEV[cur], p = keep ? path() : (new URLSearchParams(location.search).get('path') || './');
     frame.style.width = d.w + 'px'; frame.style.height = d.h + 'px';
     document.getElementById('cut').className = d.cut;
     var q = 'preview=1&sat=' + d.sat + '&sab=' + d.sab + (seed ? '&seed=' + seed : '');

@@ -7,7 +7,7 @@ let version = 0;
 const subs = new Set<() => void>();
 async function refresh() {
   try {
-    const r = await fetch('/assets/manifest.json', { cache: 'no-store' });
+    const r = await fetch(import.meta.env.BASE_URL + 'assets/manifest.json', { cache: 'no-store' });
     if (!r.ok) return;
     const j = (await r.json()) as { files: string[] };
     const next = new Set(j.files);
@@ -25,6 +25,6 @@ const subscribe = (l: () => void) => { subs.add(l); return () => { subs.delete(l
 export function hasAsset(path?: string | null): boolean { return !!path && files.has(path); }
 export function useAsset(path?: string | null): string | null {
   useSyncExternalStore(subscribe, () => version);
-  return path && files.has(path) ? path : null;
+  return path && files.has(path) ? import.meta.env.BASE_URL + path.replace(/^\//, '') : null;
 }
 export function useAssetVersion() { return useSyncExternalStore(subscribe, () => version); }

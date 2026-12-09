@@ -10,13 +10,13 @@ if (qs.get('sat')) document.documentElement.style.setProperty('--sat', qs.get('s
 if (qs.get('sab')) document.documentElement.style.setProperty('--sab', qs.get('sab') + 'px');
 // On a wide screen (not inside the preview iframe) show the phone preview instead.
 if (window.top === window.self && window.innerWidth > 700 && !qs.has('nopreview')) {
-  location.replace('/preview.html?path=' + encodeURIComponent(location.pathname) + (qs.get('seed') ? '&seed=' + qs.get('seed') : ''));
+  location.replace(import.meta.env.BASE_URL + 'preview.html?path=' + encodeURIComponent(location.pathname) + (qs.get('seed') ? '&seed=' + qs.get('seed') : ''));
 }
 import './game/dev';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
       <App />
     </BrowserRouter>
   </StrictMode>,
