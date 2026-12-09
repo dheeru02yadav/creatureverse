@@ -1,0 +1,1 @@
+import{Vn as e,f as t}from"./index-hf8DP_Ac.js";var n=e();function r(){return(0,n.jsx)(t,{title:`Game`,subtitle:`Coming together…`})}export{r as default};
