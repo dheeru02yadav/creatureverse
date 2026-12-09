@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource/lilita-one/400.css";
+@import "@fontsource/fredoka/500.css";
+@import "@fontsource/fredoka/600.css";
+@import "@fontsource/fredoka/700.css";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/800.css";
+
+/* CREATUREVERSE design tokens — forest-green primary, warm cream paper, pastel tiles, magical accents */
+@theme {
+  --font-display: "Lilita One", "Fredoka", system-ui, sans-serif;
+  --font-round: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", "Fredoka", system-ui, sans-serif;
+
+  --color-forest-900: #1d3a22;
+  --color-forest-800: #24482a;
+  --color-forest-700: #2f5d34;
+  --color-forest-600: #3b7341;
+  --color-forest-500: #4f8f52;
+  --color-forest-300: #9cc79a;
+  --color-forest-100: #e3f0dc;
+
+  --color-cream: #fbf6ea;
+  --color-paper: #fffdf7;
+  --color-ink: #2a2140;
+  --color-ink-soft: #5b5370;
+
+  --color-butter: #fff1b8;
+  --color-sky: #cfe6ff;
+  --color-mint: #dff5cf;
+  --color-peach: #ffd9c7;
+  --color-lilac: #e8dcff;
+  --color-rose: #ffd6e5;
+
+  --color-flame: #ff8a4c;
+  --color-tide: #3bbfd1;
+  --color-leaf: #6cc15a;
+  --color-crystal: #a98bff;
+  --color-cloud: #7cb6ff;
+  --color-moon: #6b5bd6;
+
+  --color-gold: #ffc83d;
+  --color-magic: #ff6fb5;
+
+  --radius-blob: 2rem;
+  --shadow-soft: 0 10px 30px -12px rgb(42 33 64 / 0.28);
+  --shadow-pop: 0 6px 0 0 rgb(29 58 34 / 0.9);
+  --shadow-glow: 0 0 0 4px rgb(255 255 255 / 0.6), 0 12px 40px -8px rgb(255 111 181 / 0.45);
+}
+
+html, body, #root { height: 100%; }
+/* safe areas: real device env() or the phone-preview frame (?sat=&sab=) */
+:root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-forest-900);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+button { cursor: pointer; font: inherit; }
+button:disabled { cursor: not-allowed; }
+::selection { background: var(--color-magic); color: white; }
+
+/* ambient effects (CSS only, cheap) */
+@keyframes cv-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes cv-bob { 0%,100% { transform: translateY(0) scale(1,1) } 50% { transform: translateY(-4px) scale(.98,1.03) } }
+@keyframes cv-breathe { 0%,100% { transform: scale(1,1) } 50% { transform: scale(1.025,.975) } }
+@keyframes cv-twinkle { 0%,100% { opacity: .25; transform: scale(.7) } 50% { opacity: 1; transform: scale(1.1) } }
+@keyframes cv-drift { from { transform: translateX(-10%) } to { transform: translateX(110vw) } }
+@keyframes cv-rise { from { transform: translateY(0); opacity: 0 } 15% { opacity: .9 } to { transform: translateY(-120vh); opacity: 0 } }
+@keyframes cv-spin { to { transform: rotate(360deg) } }
+@keyframes cv-shimmer { from { background-position: -200% 0 } to { background-position: 200% 0 } }
+.cv-float { animation: cv-float 6s ease-in-out infinite; }
+.cv-bob { animation: cv-bob 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.cv-breathe { animation: cv-breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.cv-twinkle { animation: cv-twinkle 2.4s ease-in-out infinite; }
+.cv-spin-slow { animation: cv-spin 24s linear infinite; }
+.cv-shimmer { background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); background-size: 200% 100%; animation: cv-shimmer 2.4s linear infinite; }
+
+.cv-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+.cv-scroll::-webkit-scrollbar-thumb { background: rgb(47 93 52 / .35); border-radius: 9px; }
+.cv-noscroll::-webkit-scrollbar { display: none; }
+.cv-noscroll { scrollbar-width: none; }
+
+/* painterly paper grain over panels */
+.cv-grain { position: relative; }
+.cv-grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* reduced motion: OS setting or in-game toggle (html.cv-reduce) */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
+html.cv-reduce *, html.cv-reduce *::before, html.cv-reduce *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
